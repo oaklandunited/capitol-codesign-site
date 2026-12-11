@@ -12,6 +12,7 @@
 /api/send-email       /.netlify/functions/send-email  200
 /api/project-brief    /.netlify/functions/project-brief 200
 /project-brief        /project-brief.html             200
+/privacy              /privacy.html                   200
 
 # Block public access to internal documentation, dependencies, and environment files
 /*.md                  /404.html         404!
