@@ -121,7 +121,7 @@ Then remove the `preventDefault()` handler at the bottom of `index.html` so the 
 Session analytics via Microsoft Clarity, loaded only after visitor consent.
 
 - **Project ID:** `zrfcy4mwsj`, defined once as `CLARITY_PROJECT_ID` in [`assets/js/clarity-consent.js`](assets/js/clarity-consent.js).
-- **Consent:** Public pages include that shared script. First visit shows an Accept / Decline bar. The choice is stored in `localStorage` under `cc-analytics-consent`. Clarity’s tag and Consent API (`consentv2` + legacy `consent`) run only after Accept. Global Privacy Control and Do Not Track skip the tag. Sensitive form inputs keep Clarity’s default masking.
+- **Consent:** Public pages include that shared script. First visit shows an Accept / Decline bar. The choice is stored in `localStorage` under `cc-analytics-consent`. Clarity’s tag and Consent API (`consentv2`) run only after Accept (`analytics_Storage` granted, `ad_Storage` denied). Global Privacy Control and Do Not Track skip the tag. Sensitive form inputs keep Clarity’s default masking; `#quoteForm` also uses `data-clarity-mask`.
 - **Insights:** [clarity.microsoft.com](https://clarity.microsoft.com) → project **zrfcy4mwsj**.
 - **CSP:** `netlify.toml` allows `https://www.clarity.ms`, `https://*.clarity.ms`, and `https://c.bing.com` for scripts and network calls.
 

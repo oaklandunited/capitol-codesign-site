@@ -42,12 +42,12 @@
 
   function signalConsentGranted() {
     ensureClarityStub();
-    // Consent API v2 (current) + legacy consent signal for compatibility.
+    // Consent API v2 only — the legacy boolean consent signal grants both
+    // storages and would override ad_Storage: 'denied'.
     window.clarity('consentv2', {
       ad_Storage: 'denied',
       analytics_Storage: 'granted'
     });
-    window.clarity('consent');
   }
 
   function loadClarity() {
@@ -74,7 +74,7 @@
       '#cc-consent-banner{position:fixed;z-index:10000;left:0;right:0;bottom:0;',
       'padding:1rem clamp(1rem,4vw,1.5rem);',
       'padding-bottom:calc(1rem + env(safe-area-inset-bottom,0px));',
-      'background:var(--bg-deep,#101f33);color:var(--fg-body,#c5d2e2);',
+      'background:var(--bg-deep,#101f33);color:#c5d2e2;',
       'border-top:1px solid rgba(255,255,255,.13);',
       'box-shadow:0 -12px 40px -20px rgba(0,0,0,.55);',
       'font-family:var(--body,Inter,system-ui,sans-serif);',
@@ -88,7 +88,7 @@
       'font-family:var(--display,Space Grotesk,system-ui,sans-serif);',
       'font-weight:600;font-size:.95rem;letter-spacing:-.01em;color:#fff}',
       '#cc-consent-banner .cc-consent-text{margin:0;font-size:.875rem;line-height:1.55;',
-      'color:var(--fg-body,#c5d2e2)}',
+      'color:#c5d2e2}',
       '#cc-consent-banner .cc-consent-actions{display:flex;flex-wrap:wrap;gap:.65rem}',
       '#cc-consent-banner .cc-consent-btn{appearance:none;cursor:pointer;',
       'font-family:var(--display,Space Grotesk,system-ui,sans-serif);',
