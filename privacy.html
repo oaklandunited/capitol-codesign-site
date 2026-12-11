@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Privacy Policy | Capitol CoDesign</title>
+<meta name="description" content="How Capitol CoDesign collects, uses, and protects information on capitolcodesign.com — forms, hosting, and optional Microsoft Clarity analytics.">
+<link rel="canonical" href="https://capitolcodesign.com/privacy">
+<meta name="theme-color" content="#16283f">
+<link rel="icon" href="/assets/logo.png">
+<link rel="apple-touch-icon" href="/assets/logo.png">
+<meta property="og:title" content="Privacy Policy | Capitol CoDesign">
+<meta property="og:description" content="How Capitol CoDesign collects, uses, and protects information on capitolcodesign.com.">
+<meta property="og:image" content="https://capitolcodesign.com/assets/logo.png">
+<meta property="og:url" content="https://capitolcodesign.com/privacy">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand-navy:#223a60;--brand-navy-lt:#274869;--brand-orange:#ec965a;--brand-peach:#f1b98c;
+  --orange-deep:#a45213;--ink-deep:#101f33;--cream:#f7f3ea;
+  --display:'Space Grotesk',system-ui,sans-serif;--body:'Inter',system-ui,-apple-system,sans-serif;
+  --gutter:clamp(1.25rem,5vw,4rem);--maxw:760px;--ease:cubic-bezier(.22,.61,.36,1);
+}
+[data-theme="dark"]{
+  --bg:#16283f;--bg-deep:#101f33;--fg:#fff;--fg-body:#c5d2e2;--fg-muted:#a8b9cd;
+  --accent-ink:#f1b98c;--line:rgba(255,255,255,.13);--line-strong:#84a0b8;
+  --surface:#274869;--focus:#f1b98c;--btn-edge:transparent;
+}
+[data-theme="light"]{
+  --bg:#fff;--bg-deep:#16283f;--fg:var(--ink-deep);--fg-body:#4a5a70;--fg-muted:#55637a;
+  --accent-ink:var(--orange-deep);--line:#e6e3da;--line-strong:#767f8d;
+  --surface:#fbf9f4;--focus:var(--orange-deep);--btn-edge:var(--orange-deep);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg-body);font-family:var(--body);
+  line-height:1.65;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:var(--accent-ink);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{color:var(--brand-orange)}
+.wrap{width:min(100% - 2 * var(--gutter),var(--maxw));margin-inline:auto}
+.site-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  border-bottom:1px solid var(--line)}
+.site-header .inner{display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:1rem 0;width:min(100% - 2 * var(--gutter),1240px);margin-inline:auto}
+.brand{display:inline-flex;align-items:center;gap:.75rem;text-decoration:none;color:var(--fg)}
+.brand img{height:42px;width:auto}
+.brand-name{font-family:var(--display);font-weight:600;font-size:.95rem;letter-spacing:-.01em}
+.header-actions{display:flex;align-items:center;gap:.75rem}
+.theme-btn{appearance:none;width:2.5rem;height:2.5rem;border-radius:999px;
+  border:1.5px solid var(--line-strong);background:transparent;color:var(--fg);cursor:pointer}
+.theme-btn:focus-visible,.btn:focus-visible,#cc-reset-consent:focus-visible{
+  outline:3px solid var(--focus);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;font-family:var(--display);font-weight:600;
+  font-size:.9rem;padding:.7rem 1.25rem;border-radius:100px;border:1.5px solid transparent;
+  text-decoration:none;transition:transform .25s var(--ease),background .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--brand-orange);color:var(--ink-deep);border-color:var(--btn-edge)}
+.btn-primary:hover{background:var(--brand-peach)}
+.btn-ghost{border-color:var(--line-strong);color:var(--fg);background:transparent}
+.hero{padding:clamp(2.5rem,6vw,4rem) 0 clamp(1.5rem,3vw,2rem);
+  background:
+    radial-gradient(90% 70% at 90% 0%,rgba(236,150,90,.18),transparent 55%),
+    radial-gradient(70% 60% at 0% 100%,rgba(39,72,105,.55),transparent 60%),
+    var(--bg)}
+.eyebrow{font-family:var(--display);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--accent-ink);margin:0 0 .85rem}
+h1{font-family:var(--display);font-weight:600;letter-spacing:-.04em;line-height:1.08;
+  font-size:clamp(2rem,5vw,3rem);color:var(--fg);margin:0 0 .85rem}
+.lede{font-size:1.05rem;max-width:48ch;margin:0;color:var(--fg-body)}
+.updated{margin-top:1.1rem;font-size:.9rem;color:var(--fg-muted)}
+.policy{padding:clamp(2rem,5vw,3.5rem) 0 clamp(4rem,8vw,6rem)}
+.policy h2{font-family:var(--display);font-weight:600;letter-spacing:-.02em;font-size:1.35rem;
+  color:var(--fg);margin:2.4rem 0 .85rem}
+.policy h2:first-child{margin-top:0}
+.policy p,.policy li{font-size:1rem}
+.policy ul{padding-left:1.2rem;margin:.5rem 0 1rem}
+.policy li{margin:.35rem 0}
+.policy code{font-size:.88em;padding:.1em .35em;border-radius:4px;
+  background:color-mix(in srgb,var(--surface) 80%,transparent);border:1px solid var(--line)}
+.note{margin:1.4rem 0;padding:1rem 1.15rem;border-left:3px solid var(--brand-orange);
+  background:color-mix(in srgb,var(--surface) 70%,transparent);border-radius:0 10px 10px 0}
+.reset-box{margin:1.5rem 0;padding:1.25rem 1.35rem;border:1px solid var(--line);
+  border-radius:14px;background:var(--surface)}
+.reset-box p{margin:0 0 1rem}
+#cc-reset-consent{appearance:none;cursor:pointer;font-family:var(--display);font-weight:600;
+  font-size:.9rem;padding:.75rem 1.3rem;border-radius:100px;
+  border:1.5px solid var(--line-strong);background:transparent;color:var(--fg)}
+#cc-reset-consent:hover{border-color:var(--brand-orange)}
+.site-footer{background:var(--bg-deep);color:#c5d2e2;padding:2.5rem var(--gutter)}
+.site-footer .inner{width:min(100%,1240px);margin-inline:auto;display:flex;flex-wrap:wrap;
+  gap:1rem 2rem;justify-content:space-between;align-items:center}
+.site-footer a{color:#f1b98c}
+.site-footer p{margin:0;font-size:.92rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="/">
+      <img src="/assets/logo.png" alt="" width="470" height="362">
+      <span class="brand-name">Capitol CoDesign</span>
+    </a>
+    <div class="header-actions">
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle color theme">◐</button>
+      <a class="btn btn-primary" href="/#quote">Get a Quote</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Legal</p>
+    <h1>Privacy Policy</h1>
+    <p class="lede">How Capitol CoDesign handles information on capitolcodesign.com. This page describes what the site actually does today — forms, hosting, security checks, and optional analytics.</p>
+    <p class="updated">Last updated: December 11, 2026</p>
+  </div>
+</section>
+
+<main class="policy">
+  <div class="wrap">
+    <h2>Who we are</h2>
+    <p>Capitol CoDesign is a Sacramento, California digital agency. This website is our marketing site for custom web design and practical AI automation.</p>
+    <p><strong>Contact:</strong> <a href="mailto:agency@capitolcodesign.com">agency@capitolcodesign.com</a> · <a href="tel:+19166168102">916-616-8102</a> · Sacramento, California</p>
+
+    <h2>What this site collects</h2>
+    <p>Depending on how you use the site, we may receive:</p>
+    <ul>
+      <li><strong>Quote form:</strong> name, email, company, budget range, selected services, optional website URL, optional tools/CRM notes, and a free-text project description.</li>
+      <li><strong>Newsletter signup:</strong> email address.</li>
+      <li><strong>AI Project Brief form:</strong> email, optional company/project name, project goals text, and your checkbox consent to a project inquiry follow-up.</li>
+      <li><strong>Phone and email you choose to use:</strong> if you call or email us directly using the contact details on the site.</li>
+      <li><strong>Standard technical data:</strong> information our host and security tools typically process with each request (such as IP address, user agent, timestamps, and similar server or CDN logs).</li>
+      <li><strong>Preferences stored in your browser:</strong> theme choice (<code>cc-theme</code>) and analytics consent choice (<code>cc-analytics-consent</code>) in <code>localStorage</code>.</li>
+    </ul>
+    <p>The quote and newsletter forms do not collect a phone number field. Do not submit passwords, payment credentials, health records, or other highly sensitive third-party confidential information through site forms.</p>
+
+    <h2>How we use form and contact data</h2>
+    <ul>
+      <li>To respond to quote requests and project inquiries.</li>
+      <li>To send a confirmation email after a quote request.</li>
+      <li>To notify our team of newsletter signups and (if you subscribe) send occasional updates as described on the site.</li>
+      <li>For the AI Project Brief tool: to generate a draft brief from the goals you submit and to allow Capitol CoDesign to review the inquiry when you consent.</li>
+      <li>To reduce spam and abuse (honeypot fields, timing checks, and Cloudflare Turnstile verification).</li>
+    </ul>
+
+    <h2>Service providers and sharing</h2>
+    <p>We use vendors that process data on our behalf so the site can operate:</p>
+    <ul>
+      <li><strong>Netlify</strong> — hosting, serverless functions, and related infrastructure for this site.</li>
+      <li><strong>Resend</strong> — email delivery for quote notifications, quote confirmations, newsletter signup notices, and related transactional mail (sender uses <code>agency@capitolcodesign.com</code>).</li>
+      <li><strong>Cloudflare Turnstile</strong> — bot/spam protection on forms.</li>
+      <li><strong>OpenAI</strong> (or the configured LLM provider) — processes the goals text you submit on the AI Project Brief tool to generate the draft brief.</li>
+      <li><strong>Microsoft Clarity</strong> — optional session analytics after you accept cookies/analytics consent (details below).</li>
+    </ul>
+    <p>We do not sell your personal information. We share information with service providers as needed to run the site and respond to you, or when required by law.</p>
+
+    <h2>Analytics — Microsoft Clarity</h2>
+    <p>If you accept analytics on the consent bar, we load Microsoft Clarity to help us understand how the site is used. Clarity may record anonymized session replays, heatmaps, clicks, scrolling, and device/browser/approximate location signals to improve the site.</p>
+    <ul>
+      <li>Clarity loads <strong>only after you Accept</strong>. Decline keeps Clarity off.</li>
+      <li>Form fields and elements marked <code>data-clarity-mask</code> (including the quote form) are masked so field values and confirmation text are not recorded as readable content.</li>
+      <li>Clarity data is processed by Microsoft under the <a href="https://privacy.microsoft.com/privacystatement" rel="noopener noreferrer" target="_blank">Microsoft Privacy Statement</a> and <a href="https://clarity.microsoft.com/terms" rel="noopener noreferrer" target="_blank">Clarity Terms</a>.</li>
+      <li>We honor <strong>Global Privacy Control</strong> and <strong>Do Not Track</strong> when the browser sends those signals: Clarity is not loaded while they are active.</li>
+    </ul>
+    <p>Cookies and similar technologies Clarity may use include: <code>_clck</code>, <code>_clsk</code>, <code>CLID</code>, <code>ANONCHK</code>, <code>MR</code>, <code>MUID</code>, and <code>SM</code>.</p>
+
+    <div class="reset-box">
+      <p><strong>Withdraw analytics consent.</strong> This clears the stored analytics choice on this device, removes the Clarity tag for this page if it was loaded, and shows the consent bar again so you can choose Accept or Decline.</p>
+      <button type="button" id="cc-reset-consent" data-cc-reset-consent>Reset cookie choice</button>
+    </div>
+
+    <h2>Your rights (including California)</h2>
+    <p>Depending on where you live, you may have rights to request access to or deletion of personal information we hold about you, and to ask questions about how we use it. California residents may have additional rights under the CCPA/CPRA, including the right to know, delete, and correct certain personal information, and to opt out of “sale” or “sharing” for cross-context behavioral advertising. We do not sell personal information, and we do not use Clarity until you opt in.</p>
+    <p>To make a request, email <a href="mailto:agency@capitolcodesign.com">agency@capitolcodesign.com</a> or call <a href="tel:+19166168102">916-616-8102</a>. We may need to verify your request before responding.</p>
+
+    <h2>Children</h2>
+    <p>This site is intended for business audiences and is not directed to children under 13. We do not knowingly collect personal information from children under 13. If you believe a child has submitted information to us, contact us and we will delete it.</p>
+
+    <h2>Policy updates</h2>
+    <p>We may update this page when our practices or tools change. The “Last updated” date at the top will change when we do. Continued use of the site after an update means you should review the revised policy.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about privacy: <a href="mailto:agency@capitolcodesign.com">agency@capitolcodesign.com</a> · <a href="tel:+19166168102">916-616-8102</a> · Sacramento, California</p>
+
+    <p class="note">This page is a good-faith description of current site behavior for visitors. It is not legal advice. The site owner should have counsel review it for their situation.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p>© <span id="yr">2026</span> Capitol CoDesign. <a href="/privacy">Privacy</a></p>
+    <p><a href="/">Home</a> · <a href="/#contact">Contact</a> · <a href="mailto:agency@capitolcodesign.com">agency@capitolcodesign.com</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem('cc-theme');
+    if(!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    document.querySelector('meta[name="theme-color"]')
+      .setAttribute('content', t === 'light' ? '#ffffff' : '#16283f');
+  }catch(e){}
+  var btn = document.getElementById('themeToggle');
+  if(btn){
+    btn.addEventListener('click', function(){
+      var cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', cur);
+      try{ localStorage.setItem('cc-theme', cur); }catch(e){}
+      document.querySelector('meta[name="theme-color"]')
+        .setAttribute('content', cur === 'light' ? '#ffffff' : '#16283f');
+    });
+  }
+  var y = document.getElementById('yr');
+  if(y) y.textContent = String(new Date().getFullYear());
+})();
+</script>
+<script src="/assets/js/clarity-consent.js" defer></script>
+</body>
+</html>

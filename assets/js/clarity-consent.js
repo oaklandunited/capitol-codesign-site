@@ -10,6 +10,7 @@
   var STORAGE_KEY = 'cc-analytics-consent';
   var ACCEPTED = 'accepted';
   var DECLINED = 'declined';
+  var PRIVACY_HREF = '/privacy';
 
   function readConsent() {
     try {
@@ -23,6 +24,12 @@
     try {
       localStorage.setItem(STORAGE_KEY, value);
     } catch (e) { /* private mode / blocked storage */ }
+  }
+
+  function clearConsent() {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch (e) { /* ignore */ }
   }
 
   function prefersOptOut() {
@@ -61,6 +68,28 @@
     document.head.appendChild(s);
   }
 
+  function clearFirstPartyClarityCookies() {
+    try {
+      var names = ['_clck', '_clsk'];
+      var pathHosts = [window.location.hostname];
+      if (window.location.hostname.indexOf('.') !== -1) {
+        pathHosts.push('.' + window.location.hostname.replace(/^www\./, ''));
+      }
+      names.forEach(function (name) {
+        pathHosts.forEach(function (host) {
+          document.cookie = name + '=; Max-Age=0; path=/; domain=' + host;
+          document.cookie = name + '=; Max-Age=0; path=/';
+        });
+      });
+    } catch (e) { /* ignore */ }
+  }
+
+  function unloadClarity() {
+    var s = document.getElementById('cc-clarity-script');
+    if (s && s.parentNode) s.parentNode.removeChild(s);
+    clearFirstPartyClarityCookies();
+  }
+
   function removeBanner() {
     var el = document.getElementById('cc-consent-banner');
     if (el && el.parentNode) el.parentNode.removeChild(el);
@@ -89,6 +118,9 @@
       'font-weight:600;font-size:.95rem;letter-spacing:-.01em;color:#fff}',
       '#cc-consent-banner .cc-consent-text{margin:0;font-size:.875rem;line-height:1.55;',
       'color:#c5d2e2}',
+      '#cc-consent-banner .cc-consent-text a{color:#f1b98c;text-decoration:underline;',
+      'text-underline-offset:.15em}',
+      '#cc-consent-banner .cc-consent-text a:hover{color:#ec965a}',
       '#cc-consent-banner .cc-consent-actions{display:flex;flex-wrap:wrap;gap:.65rem}',
       '#cc-consent-banner .cc-consent-btn{appearance:none;cursor:pointer;',
       'font-family:var(--display,Space Grotesk,system-ui,sans-serif);',
@@ -125,7 +157,8 @@
           '<p class="cc-consent-title" id="cc-consent-title">Help us improve this site</p>' +
           '<p class="cc-consent-text" id="cc-consent-desc">' +
             'We use Microsoft Clarity for anonymous session analytics (heatmaps and replays). ' +
-            'Form field values are masked. Accept to enable; Decline keeps Clarity off.' +
+            'Form field values are masked. Accept to enable; Decline keeps Clarity off. ' +
+            '<a href="' + PRIVACY_HREF + '">Learn more</a>' +
           '</p>' +
         '</div>' +
         '<div class="cc-consent-actions">' +
@@ -154,7 +187,28 @@
     if (acceptBtn) acceptBtn.focus();
   }
 
+  function resetConsentChoice() {
+    clearConsent();
+    unloadClarity();
+    removeBanner();
+    if (prefersOptOut()) {
+      writeConsent(DECLINED);
+      return;
+    }
+    showBanner();
+  }
+
+  function bindResetControls() {
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-cc-reset-consent]');
+      if (!btn) return;
+      e.preventDefault();
+      resetConsentChoice();
+    });
+  }
+
   function init() {
+    bindResetControls();
     var stored = readConsent();
 
     // Global Privacy Control / Do Not Track: never load Clarity while active.
