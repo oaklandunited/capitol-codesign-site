@@ -1746,7 +1746,7 @@ p{margin:0}
         </ul>
       </div>
 
-      <form class="qf-card reveal" id="quoteForm" novalidate>
+      <form class="qf-card reveal" id="quoteForm" data-clarity-mask="true" novalidate>
         <!-- Anti-spam honeypot field (hidden from human visitors) -->
         <div style="position:absolute;left:-9999px;top:-9999px;height:1px;width:1px;overflow:hidden;" aria-hidden="true">
           <label for="qWebsite">Leave this field blank</label>
@@ -1890,6 +1890,7 @@ p{margin:0}
           <li><a href="/project-brief">AI Project Brief</a></li>
           <li><a href="#quote">Get a Quote</a></li>
           <li><a href="#contact">Contact</a></li>
+          <li><a href="/privacy">Privacy</a></li>
         </ul>
       </div>
       <div>
@@ -1911,7 +1912,7 @@ p{margin:0}
       </div>
     </div>
     <div class="footer-base">
-      <span>© <span id="yr">2026</span> Capitol CoDesign. All rights reserved.</span>
+      <span>© <span id="yr">2026</span> Capitol CoDesign. All rights reserved. · <a href="/privacy">Privacy</a></span>
       <span>Sacramento, California · 916-616-8102</span>
     </div>
   </div>
@@ -2712,5 +2713,6 @@ p{margin:0}
   </div>
 </div>
 
+<script src="/assets/js/clarity-consent.js" defer></script>
 </body>
 </html>
