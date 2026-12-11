@@ -116,6 +116,17 @@ Netlify Forms is the least work. Add `netlify` and a `form-name` to the form tag
 
 Then remove the `preventDefault()` handler at the bottom of `index.html` so the browser submits normally. Submissions appear in the Netlify dashboard under Forms.
 
+## Microsoft Clarity (analytics)
+
+Session analytics via Microsoft Clarity, loaded only after visitor consent.
+
+- **Project ID:** `zrfcy4mwsj`, defined once as `CLARITY_PROJECT_ID` in [`assets/js/clarity-consent.js`](assets/js/clarity-consent.js).
+- **Consent:** Public pages include that shared script. First visit shows an Accept / Decline bar. The choice is stored in `localStorage` under `cc-analytics-consent`. Clarity’s tag and Consent API (`consentv2` + legacy `consent`) run only after Accept. Global Privacy Control and Do Not Track skip the tag. Sensitive form inputs keep Clarity’s default masking.
+- **Insights:** [clarity.microsoft.com](https://clarity.microsoft.com) → project **zrfcy4mwsj**.
+- **CSP:** `netlify.toml` allows `https://www.clarity.ms`, `https://*.clarity.ms`, and `https://c.bing.com` for scripts and network calls.
+
+There is no dedicated privacy policy page yet; add a short Clarity/analytics note when one is published.
+
 ## Browser support
 
 Modern evergreen browsers. Uses `color-mix()`, `aspect-ratio`, CSS custom properties, and `IntersectionObserver`. No IE support and none intended.
