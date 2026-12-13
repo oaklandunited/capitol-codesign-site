@@ -156,6 +156,30 @@ function buildPrivacyContact(email, phone, addressLine) {
   return bits.join(' · ');
 }
 
+/** Whole anchors only — HTML comments inside href attributes are literal text. */
+function buildPrivacyRequest(email, phone) {
+  const bits = [];
+  if (email) {
+    bits.push(`email <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>`);
+  }
+  if (phone.display && phone.href) {
+    bits.push(`call <a href="${escapeHtml(phone.href)}">${escapeHtml(phone.display)}</a>`);
+  }
+  if (bits.length === 2) return `${bits[0]} or ${bits[1]}`;
+  if (bits.length === 1) return bits[0];
+  return 'reach us using the contact details on this page';
+}
+
+function buildPrivacyFooterEmail(email) {
+  if (!email) return '';
+  return ` · <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>`;
+}
+
+function buildNotFoundCall(phone) {
+  if (!phone.display || !phone.href) return '';
+  return `Or call us directly at <a href="${escapeHtml(phone.href)}">${escapeHtml(phone.display)}</a> · `;
+}
+
 function buildPhoneMethod(phone) {
   if (!phone.display || !phone.href) return '';
   return `
@@ -434,7 +458,8 @@ function updateJsonLd(html, profile, phone, reviews, awards) {
   data['@context'] = data['@context'] || 'https://schema.org';
   data['@graph'] = cleaned;
 
-  const pretty = JSON.stringify(data, null, 2);
+  // Escape `<` so a review quote cannot close the JSON-LD script element.
+  const pretty = JSON.stringify(data, null, 2).replace(/</g, '\\u003c');
   // Function replacer required: string replace treats `$` specially and would
   // corrupt JSON values like priceRange "$$$".
   const next = html.replace(scriptRe, () => `${match[1]}\n${pretty}\n${match[3]}`);
@@ -478,6 +503,9 @@ function syncFile(fileName, profile, derived) {
     'address-html': addressHtml,
     'footer-nap': buildFooterNap(addressLine, phone.display),
     'privacy-contact': buildPrivacyContact(email, phone, addressLine),
+    'privacy-request': buildPrivacyRequest(email, phone),
+    'privacy-footer-email': buildPrivacyFooterEmail(email),
+    'notfound-call': buildNotFoundCall(phone),
     'brief-call': buildBriefCallButton(phone),
     'direct-contact': buildDirectContactBlurb(addressHtml, phone, email),
     'phone-method': buildPhoneMethod(phone),
@@ -500,15 +528,9 @@ function syncFile(fileName, profile, derived) {
       'clients-block',
       'proof-styles',
     ],
-    'privacy.html': [
-      'privacy-contact',
-      'email-display',
-      'email-mailto',
-      'phone-display',
-      'phone-tel',
-    ],
+    'privacy.html': ['privacy-contact', 'privacy-request', 'privacy-footer-email'],
     'project-brief.html': ['brief-call', 'direct-contact', 'footer-nap'],
-    '404.html': ['phone-tel', 'phone-display'],
+    '404.html': ['notfound-call'],
   };
 
   const required = requiredByFile[fileName] || [];
@@ -544,8 +566,8 @@ function main() {
   const profile = loadProfile();
   const phone = phoneParts(profile.phone);
   const email = trim(profile.email);
-  const addressLine = formatAddressLine(profile.streetAddress) || 'Sacramento, California';
-  const addressHtml = formatAddressMultiline(profile.streetAddress) || escapeHtml(addressLine);
+  const addressLine = formatAddressLine(profile.streetAddress);
+  const addressHtml = formatAddressMultiline(profile.streetAddress);
   const awards = Array.isArray(profile.awards) ? profile.awards.filter((a) => trim(a?.title)) : [];
   const reviews = permissioned(profile.reviews);
   const clients = permissioned(profile.clients);

@@ -64,7 +64,7 @@ Shared NAP and permissioned proof live in `data/business-profile.json` (schema v
 2. Edit identity / NAP, awards, reviews, and clients. Drafts stay in the browser until you publish.
 3. Only reviews and clients with **permission granted** are written for the site; the sync script also ignores any unpermissioned items if they appear in the file.
 4. **Publish to site** opens a PR on this repo that updates `data/business-profile.json` (branch like `business-profile/v{N}-…`, title `chore: update business profile v{N}`).
-5. Merge that PR (or let the usual review path finish). Netlify builds `main`, runs `scripts/sync-business-profile.mjs`, and serves HTML with the new values in contact blocks and JSON-LD (`ProfessionalService` / LocalBusiness fields, `Review`, and award markup). Empty fields omit blocks and schema properties so nothing renders blank or invented.
+5. Merge that PR (or let the usual review path finish). Netlify builds `main`, runs `scripts/sync-business-profile.mjs`, and serves HTML with the new values in contact blocks and JSON-LD (`ProfessionalService` / LocalBusiness fields, `Review`, and award markup). Empty phone, email, and address fields omit those links and location lines. `/data/business-profile.json` is not served publicly (forced 404); only the baked HTML is.
 
 Owner setup for publish (dashboard host, not this repo): `GITHUB_TOKEN` and `DASHBOARD_PUBLISH_SECRET`. Do not put tokens in this repository.
 
