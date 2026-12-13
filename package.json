@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "description": "Capitol CoDesign marketing site with Resend email integration",
   "private": true,
+  "scripts": {
+    "sync:profile": "node scripts/sync-business-profile.mjs",
+    "build": "npm run sync:profile"
+  },
   "dependencies": {
     "resend": "^3.2.0"
   }

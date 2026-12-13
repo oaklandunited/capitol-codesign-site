@@ -1,6 +1,6 @@
 # Capitol CoDesign
 
-Marketing site for Capitol CoDesign. Static, self contained, no build step.
+Marketing site for Capitol CoDesign. Static HTML with a small Netlify prebuild that bakes business-profile data into the served pages.
 
 **Live:** https://capitolcodesign.com
 
@@ -8,13 +8,17 @@ Marketing site for Capitol CoDesign. Static, self contained, no build step.
 
 ## What this is
 
-A single page site written as plain HTML and CSS. There is no framework, no bundler, and no package manager. `index.html` contains the entire page including its styles and scripts, which means you can open it directly in a browser and see exactly what production looks like.
+A single page site written as plain HTML and CSS. There is no framework and no bundler. `index.html` contains the entire page including its styles and scripts, which means you can open it directly in a browser and see exactly what production looks like.
 
 ```
 .
 ├── index.html      the whole site
 ├── privacy.html    published privacy policy (/privacy)
 ├── 404.html        not found page
+├── data/
+│   └── business-profile.json   published NAP / proof (dashboard → site)
+├── scripts/
+│   └── sync-business-profile.mjs   Netlify prebuild: inject profile into HTML + JSON-LD
 ├── netlify.toml    build, headers, caching
 ├── _redirects      legacy WordPress paths
 ├── robots.txt
@@ -24,7 +28,7 @@ A single page site written as plain HTML and CSS. There is no framework, no bund
 
 ## Local development
 
-No install, no server required.
+No install required for a quick look.
 
 ```bash
 open index.html
@@ -37,11 +41,34 @@ python3 -m http.server 8000
 # then visit http://localhost:8000
 ```
 
+After editing `data/business-profile.json`, re-bake the HTML markers (same step Netlify runs):
+
+```bash
+npm run sync:profile
+# or: node scripts/sync-business-profile.mjs
+```
+
 ## Deploying
 
 Connected to Netlify. Every push to `main` publishes automatically. Pull requests get a deploy preview, and those previews are excluded from search indexing.
 
-There is nothing to build. `netlify.toml` sets `publish = "."` and an empty build command, so Netlify copies the repo as-is.
+`netlify.toml` sets `publish = "."` and runs `node scripts/sync-business-profile.mjs` before publish so address, phone, email, GBP, awards, permissioned reviews, and clients are already in the HTML and JSON-LD Googlebot receives. There is no client-side fetch of the profile.
+
+## Business profile (marketing dashboard Publish)
+
+Shared NAP and permissioned proof live in `data/business-profile.json` (schema v1). The marketing dashboard is the editor; this file is the **published** copy for Capitol CoDesign.
+
+**Publish flow**
+
+1. In the GM marketing dashboard, open **Profile** for brand `capitol-codesign`.
+2. Edit identity / NAP, awards, reviews, and clients. Drafts stay in the browser until you publish.
+3. Only reviews and clients with **permission granted** are written for the site; the sync script also ignores any unpermissioned items if they appear in the file.
+4. **Publish to site** opens a PR on this repo that updates `data/business-profile.json` (branch like `business-profile/v{N}-…`, title `chore: update business profile v{N}`).
+5. Merge that PR (or let the usual review path finish). Netlify builds `main`, runs `scripts/sync-business-profile.mjs`, and serves HTML with the new values in contact blocks and JSON-LD (`ProfessionalService` / LocalBusiness fields, `Review`, and award markup). Empty fields omit blocks and schema properties so nothing renders blank or invented.
+
+Owner setup for publish (dashboard host, not this repo): `GITHUB_TOKEN` and `DASHBOARD_PUBLISH_SECRET`. Do not put tokens in this repository.
+
+Hand-seed or local edits: change `data/business-profile.json`, run `npm run sync:profile`, commit both the JSON and any HTML churn the sync writes.
 
 ## How the design system works
 
