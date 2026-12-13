@@ -25,6 +25,23 @@
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
+# Keep crawl/AEO discovery files fresh (robots may also be edged by Cloudflare).
+[[headers]]
+  for = "/robots.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=300, must-revalidate"
+
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Cache-Control = "public, max-age=300, must-revalidate"
+
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=300, must-revalidate"
+    Content-Type = "text/plain; charset=utf-8"
+
 [[headers]]
   for = "/*"
   [headers.values]
