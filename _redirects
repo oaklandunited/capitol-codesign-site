@@ -14,7 +14,9 @@
 /project-brief        /project-brief.html             200
 /privacy              /privacy.html                   200
 
-# Block public access to internal documentation, dependencies, and environment files
+# Block public access to internal documentation, dependencies, and environment files.
+# Force the profile JSON off the CDN: the build reads it, but unpermissioned rows must not be fetchable.
+/data/business-profile.json /404.html   404!
 /*.md                  /404.html         404!
 /package*.json         /404.html         404!
 /.env*                 /404.html         404!
