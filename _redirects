@@ -15,11 +15,23 @@
 /privacy              /privacy.html                   200
 
 # Block public access to internal documentation, dependencies, and environment files.
-# Force the profile JSON off the CDN: the build reads it, but unpermissioned rows must not be fetchable.
+# Primary defense is publish=dist (see scripts/prepare-publish.mjs). These forced
+# rules remain for belt-and-suspenders if a path is ever published by mistake.
+# Netlify does not treat shell-style mid-globs like package*.json as reliable matches,
+# so list concrete filenames plus directory splats.
 /data/business-profile.json /404.html   404!
+/data/*                /404.html         404!
+/scripts/*             /404.html         404!
+/campaign/*            /404.html         404!
+/package.json          /404.html         404!
+/package-lock.json     /404.html         404!
+/netlify.toml          /404.html         404!
+/README.md             /404.html         404!
+/agency_cloning_prd.md /404.html         404!
+/Capitol-CoDesign-AI-Project-Brief-PRD.md /404.html 404!
 /*.md                  /404.html         404!
-/package*.json         /404.html         404!
-/.env*                 /404.html         404!
+/.env                  /404.html         404!
+/.env.*                /404.html         404!
 
-# Anything unmatched falls through to the 404 page.
+# Soft-404 catch-all for unknown paths (after pretty URL rewrites above).
 /*                     /404.html         404
