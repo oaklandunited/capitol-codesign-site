@@ -354,7 +354,17 @@ ${relatedLinks(page.slug)}
       <a href="/privacy">Privacy</a>
     </nav>
   </div>
+  <div class="wrap-wide" style="margin-top:1.75rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.13)">
+    <p style="margin:0 0 .65rem;color:#fff;font-family:var(--display);font-weight:600;font-size:.9rem">Related studios</p>
+    <p style="margin:0 0 .85rem;font-size:.88rem;max-width:60ch">Sister regional studios (not the same company):
+      <a href="https://grandstranddigital.com/" rel="noopener noreferrer">Grand Strand Digital</a> ·
+      <a href="https://techpalmbeaches.com/" rel="noopener noreferrer">Tech Palm Beaches</a> ·
+      <a href="https://webpalmbeaches.com/" rel="noopener noreferrer">Web Palm Beaches</a>
+    </p>
+  </div>
 </footer>
+<script src="/assets/js/analytics-config.js" defer></script>
+<script src="/assets/js/analytics-events.js" defer></script>
 <script>
 (function(){
   var root=document.documentElement;

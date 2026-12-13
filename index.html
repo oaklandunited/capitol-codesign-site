@@ -1936,6 +1936,15 @@ p{margin:0}
         </form>
       </div>
     </div>
+    <div class="footer-related" style="margin-top:clamp(2rem,4vw,3rem);padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.13)">
+      <h4 style="margin:0 0 .75rem">Related studios</h4>
+      <p style="margin:0 0 1rem;max-width:62ch;font-size:.93rem;color:var(--fg-body)">Capitol CoDesign is one of several regional digital studios with the same principal founder. Each studio has its own NAP and site — sister studios, not the same company.</p>
+      <ul style="list-style:none;margin:0;padding:0;display:grid;gap:.55rem">
+        <li><a href="https://grandstranddigital.com/" rel="noopener noreferrer">Myrtle Beach AI &amp; web — Grand Strand Digital</a></li>
+        <li><a href="https://techpalmbeaches.com/" rel="noopener noreferrer">Palm Beach custom AI agents — Tech Palm Beaches</a></li>
+        <li><a href="https://webpalmbeaches.com/" rel="noopener noreferrer">Palm Beach County AI consulting &amp; web — Web Palm Beaches</a></li>
+      </ul>
+    </div>
     <div class="footer-base">
       <span>© <span id="yr">2026</span> Capitol CoDesign. All rights reserved. · <a href="/privacy">Privacy</a></span>
       <span><!--bp:footer-nap-->Sacramento, California · 916-616-8102<!--/bp:footer-nap--></span>
@@ -1943,6 +1952,8 @@ p{margin:0}
   </div>
 </footer>
 
+<script src="/assets/js/analytics-config.js" defer></script>
+<script src="/assets/js/analytics-events.js" defer></script>
 <script>
 (function(){
   'use strict';
@@ -2107,6 +2118,9 @@ p{margin:0}
           '<p style="color: var(--fg-body); font-size: 1.1rem; line-height: 1.6;">Your project quote request has been sent successfully. We sent a confirmation email to <strong>' + escapeHtml(email) + '</strong>.</p>' +
           '<p style="color: var(--accent-ink); font-size: 0.95rem; margin-top: 1.2rem;">A senior principal will review your inquiry and reply within 1 business day.</p>' +
           '</div>';
+        if (window.CCTrack && typeof window.CCTrack.trackEvent === 'function') {
+          window.CCTrack.trackEvent('generate_lead', { form: 'quote' });
+        }
       })
       .catch(function(err) {
         console.error('Submission error:', err);
