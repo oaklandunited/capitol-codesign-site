@@ -5,14 +5,25 @@
 /home                  /                 301
 /services              /#services        301
 /about                 /#about           301
+/about/                /#about           301
 /contact               /#contact         301
 /quote                 /#quote           301
 /ai                    /#ai              301
+
+# Stale WordPress local-SEO URLs → current AEO service page (not soft-404).
+/local-seo             /services/answer-engine-optimization  301!
+/local-seo/            /services/answer-engine-optimization  301!
 
 /api/send-email       /.netlify/functions/send-email  200
 /api/project-brief    /.netlify/functions/project-brief 200
 /project-brief        /project-brief.html             200
 /privacy              /privacy.html                   200
+
+# Pretty service landings (belt-and-suspenders alongside Netlify pretty_urls).
+/services/web-design-sacramento           /services/web-design-sacramento.html           200
+/services/ai-automation                   /services/ai-automation.html                   200
+/services/answer-engine-optimization      /services/answer-engine-optimization.html      200
+/services/legal-ai                        /services/legal-ai.html                        200
 
 # Block public access to internal documentation, dependencies, and environment files.
 # Primary defense is publish=dist (see scripts/prepare-publish.mjs). These forced
