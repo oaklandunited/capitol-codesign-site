@@ -10,6 +10,7 @@ desktop.ini
 
 # Netlify
 .netlify/
+dist/
 
 # Node (only if you later add tooling)
 node_modules/

@@ -2,9 +2,10 @@
 # Static site: nothing to build, publish the repo root as-is.
 
 [build]
-  publish = "."
-  # Bake data/business-profile.json into HTML + JSON-LD (no client-side fetch).
-  command = "node scripts/sync-business-profile.mjs"
+  # Publish only dist/ so PRDs, package manifests, scripts, and campaign drafts never hit the CDN.
+  publish = "dist"
+  # Bake profile → HTML, then copy the public allowlist into dist/.
+  command = "node scripts/sync-business-profile.mjs && node scripts/prepare-publish.mjs"
 
 [build.processing]
   skip_processing = false
