@@ -1,4 +1,31 @@
+# Capitol CoDesign — allow search and citation crawlers.
+# Cloudflare Managed Content may still prepend Disallow rules at the edge;
+# aligning those is an owner action. This file is the site's intent.
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
 User-agent: *
 Allow: /
 
 Sitemap: https://capitolcodesign.com/sitemap.xml
+# Optional machine-readable summary for AI systems:
+# https://capitolcodesign.com/llms.txt

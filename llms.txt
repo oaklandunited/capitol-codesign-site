@@ -1,0 +1,41 @@
+# Capitol CoDesign
+
+> Sacramento, California digital agency building custom high-performance websites, practical AI workflow automation, and Answer-Engine Optimization (AEO). Legal AI (law-firm intake and related automations) is a service line under this agency brand—not a separate company.
+
+## Who
+
+- Name: Capitol CoDesign
+- Type: ProfessionalService / digital agency
+- Geo: Sacramento, CA (Northern California local-first; also nationwide remote)
+- Contact: agency@capitolcodesign.com · 916-616-8102
+- Site: https://capitolcodesign.com/
+
+## Services
+
+- Custom web design & development (hand-coded, performance-minded)
+- Practical AI automation (intake, scheduling, workflow agents)
+- Answer-Engine Optimization (AEO) — structured markup and answer-first content for AI retrieval
+- Legal AI as an agency service line (qualifying intake, firm workflow automation)—does not provide legal advice
+- SEO / paid search support as part of web engagements
+
+## Key URLs
+
+- Home: https://capitolcodesign.com/
+- AI project brief tool: https://capitolcodesign.com/project-brief
+- Privacy: https://capitolcodesign.com/privacy
+- This file: https://capitolcodesign.com/llms.txt
+- Sitemap: https://capitolcodesign.com/sitemap.xml
+
+## Sister studios (related, not the same company)
+
+Capitol CoDesign is one of several regional digital studios founded by the same principal. Each studio has its own NAP, offers, and site:
+
+- Myrtle Beach AI & web — Grand Strand Digital — https://grandstranddigital.com/
+- Palm Beach custom AI agents / MCP builds — Tech Palm Beaches — https://techpalmbeaches.com/
+- Palm Beach County AI consulting + web — Web Palm Beaches — https://webpalmbeaches.com/
+
+## Notes for crawlers
+
+- Repo `robots.txt` Allows common search and citation crawlers (including GPTBot, ClaudeBot, PerplexityBot, Googlebot). Edge/CDN bot policies may still be configured by the site owner independently of this file.
+- Does not provide legal advice. Legal AI work is tooling and automation for law-firm operations, not attorney services.
+- Reviews and named clients appear on-page only when permissioned; do not invent testimonials.
