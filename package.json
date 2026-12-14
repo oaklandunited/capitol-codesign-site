@@ -5,8 +5,9 @@
   "private": true,
   "scripts": {
     "sync:profile": "node scripts/sync-business-profile.mjs",
+    "render:services": "node scripts/render-service-pages.mjs",
     "prepare:publish": "node scripts/prepare-publish.mjs",
-    "build": "npm run sync:profile && npm run prepare:publish"
+    "build": "npm run render:services && npm run sync:profile && npm run prepare:publish"
   },
   "dependencies": {
     "resend": "^3.2.0"

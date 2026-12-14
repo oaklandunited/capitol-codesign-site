@@ -21,6 +21,10 @@
 ## Key URLs
 
 - Home: https://capitolcodesign.com/
+- Web design (Sacramento): https://capitolcodesign.com/services/web-design-sacramento
+- AI automation: https://capitolcodesign.com/services/ai-automation
+- Answer-engine optimization: https://capitolcodesign.com/services/answer-engine-optimization
+- Legal AI (agency service line): https://capitolcodesign.com/services/legal-ai
 - AI project brief tool: https://capitolcodesign.com/project-brief
 - Privacy: https://capitolcodesign.com/privacy
 - This file: https://capitolcodesign.com/llms.txt

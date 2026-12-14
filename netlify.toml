@@ -5,7 +5,7 @@
   # Publish only dist/ so PRDs, package manifests, scripts, and campaign drafts never hit the CDN.
   publish = "dist"
   # Bake profile → HTML, then copy the public allowlist into dist/.
-  command = "node scripts/sync-business-profile.mjs && node scripts/prepare-publish.mjs"
+  command = "node scripts/render-service-pages.mjs && node scripts/sync-business-profile.mjs && node scripts/prepare-publish.mjs"
 
 [build.processing]
   skip_processing = false

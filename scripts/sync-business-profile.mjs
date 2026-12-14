@@ -16,7 +16,16 @@ const PROFILE_PATH = join(ROOT, 'data', 'business-profile.json');
 const SITE_URL = 'https://capitolcodesign.com';
 const ORG_ID = `${SITE_URL}/#organization`;
 
-const HTML_FILES = ['index.html', 'privacy.html', 'project-brief.html', '404.html'];
+const HTML_FILES = [
+  'index.html',
+  'privacy.html',
+  'project-brief.html',
+  '404.html',
+  'services/web-design-sacramento.html',
+  'services/ai-automation.html',
+  'services/answer-engine-optimization.html',
+  'services/legal-ai.html',
+];
 
 function fail(msg) {
   console.error(`[sync-business-profile] ${msg}`);
