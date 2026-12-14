@@ -904,6 +904,9 @@ p{margin:0}
     if(success){
       setStatus('complete', 'Complete');
       showToast('Brief generated successfully!');
+      if (window.CCTrack && typeof window.CCTrack.trackEvent === 'function') {
+        window.CCTrack.trackEvent('project_brief_generated', { form: 'project_brief' });
+      }
     }
 
     setTimeout(function() {
@@ -973,6 +976,8 @@ p{margin:0}
 
 })();
 </script>
+<script src="/assets/js/analytics-config.js" defer></script>
+<script src="/assets/js/analytics-events.js" defer></script>
 <script src="/assets/js/clarity-consent.js" defer></script>
 </body>
 </html>

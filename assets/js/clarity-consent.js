@@ -157,7 +157,8 @@
           '<p class="cc-consent-title" id="cc-consent-title">Help us improve this site</p>' +
           '<p class="cc-consent-text" id="cc-consent-desc">' +
             'We use Microsoft Clarity for anonymous session analytics (heatmaps and replays). ' +
-            'Form field values are masked. Accept to enable; Decline keeps Clarity off. ' +
+            'If configured, privacy-friendly Plausible or GA4 may also load after Accept. ' +
+            'Form field values are masked. Decline keeps analytics off. ' +
             '<a href="' + PRIVACY_HREF + '">Learn more</a>' +
           '</p>' +
         '</div>' +

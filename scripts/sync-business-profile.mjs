@@ -409,6 +409,13 @@ function updateJsonLd(html, profile, phone, reviews, awards) {
   const gbp = trim(profile.googleBusinessProfileUrl);
   const sameAs = [];
   if (gbp) sameAs.push(gbp);
+  // Optional profile.sameAs: only real URLs for THIS entity (LinkedIn, etc.). Never invent.
+  if (Array.isArray(profile.sameAs)) {
+    for (const entry of profile.sameAs) {
+      const url = trim(entry);
+      if (url && !sameAs.includes(url)) sameAs.push(url);
+    }
+  }
   if (sameAs.length) org.sameAs = sameAs;
   else delete org.sameAs;
 
